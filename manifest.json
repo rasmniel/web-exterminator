@@ -1,0 +1,24 @@
+{
+    "manifest_version": 3,
+    "name": "Web Exterminator",
+    "description": "Opinionated removal of intrusive web-typical features like custom javascript pop-ups and exit-intent handlers.",
+    "version": "1.0.0",
+    "action": {},
+    "icons": {
+        "128": "icons/shield.png"
+    },
+    "background": {
+        "service_worker": "src/background.js"
+    },
+    "web_accessible_resources": [{
+        "resources": [ "src/exterminator.js"],
+        "matches": ["<all_urls>"]
+    }],
+    "permissions": [
+        "tabs",
+        "storage",
+        "webNavigation",
+        "scripting"
+    ],
+    "host_permissions": ["<all_urls>"]
+}
