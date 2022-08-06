@@ -12,7 +12,7 @@ const withSignal = (url, callback) => {
 
 const updateBadge = (signal) => {
     action.setBadgeText({text: signal ? '✕' : '✓'});
-    action.setBadgeBackgroundColor({color: signal ? '#E8521E' : '#52B91A'});
+    action.setBadgeBackgroundColor({color: signal ? '#C44B19' : '#3B8513'});
 };
 
 const initializeExterminator = ({tabId, frameId, url}) => {
