@@ -75,7 +75,6 @@
         const setTimeoutFn = window.setTimeout;
         window.setTimeout = function () {
             let [fn, delay] = arguments;
-            // console.log('Override timeout', arguments)
             // Allow timeouts shorter than or equal to a threshold. These are usually ben
             // However, some timeouts of 100ms and less may misbehave and are disabled permanently.
             if (typeof fn === 'function' && delay > 100 && delay <= threshold)
@@ -108,7 +107,7 @@
     /**
      * Remove the given classes from the given elements on a bounded interval to ensure persistent success.
      */
-    const sanitizeWrapper = (classes, elements = [document.querySelector('html'), document.body]) =>
+    const sanitizeWrapper = (classes, elements = [document.documentElement, document.body]) =>
         onBoundedInterval(() => elements.forEach((e) => classes.forEach((c) => e.classList.remove(c))));
 
     /**
@@ -122,17 +121,25 @@
     };
 
     const
+        /**
+         * Wrapper classes to remove from the <body> and <html> tags.
+         */
         wrapperClasses = [
             'no-scroll',
-            'noScroll'
+            'noScroll',
         ],
+
+        /**
+         * Offending overlays to remove from the DOM upon discovery.
+         */
         overlayClasses = [
+            '#cookie-information-template-wrapper',
+            '#onetrust-consent-sdk',
             '.qc-cmp2-container',
             '.js-consent-banner',
-            '#onetrust-consent-sdk',
-            '#cookie-information-template-wrapper',
-            // '[class*=exitIntent]',
-            // '[class*=exit-intent]',
+            '#cookiescript_injected',
+            '.cookie-notice-portal',
+            '.cookies-notice',
         ];
 
     // Always disable passive mouse events for all websites.
