@@ -140,6 +140,14 @@
             '#cookiescript_injected',
             '.cookie-notice-portal',
             '.cookies-notice',
+            '#catapult-cookie-bar',
+            '#CybotCookiebotDialog',
+            '.cookieBannerContainer',
+            '.truste_overlay',
+            '#consent',
+            '.truste_box_overlay',
+            '#gdpr-single-choice-overlay',
+            '#truste-consent-track',
         ];
 
     // Always disable passive mouse events for all websites.
